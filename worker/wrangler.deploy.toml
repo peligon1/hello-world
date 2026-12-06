@@ -1,0 +1,20 @@
+# Same Worker as wrangler.toml, without Workers Assets: the page, map.json and
+# house.jpg are bundled into the script. Deploy with: npx wrangler deploy -c wrangler.deploy.toml
+name = "wled-house"
+main = "src/deploy.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+preview_urls = false
+
+rules = [
+  { type = "Text", globs = ["**/*.html"], fallthrough = true },
+  { type = "Data", globs = ["**/*.jpg"], fallthrough = true },
+]
+
+[[durable_objects.bindings]]
+name = "HUB"
+class_name = "Hub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Hub"]
