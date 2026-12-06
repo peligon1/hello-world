@@ -1,0 +1,18 @@
+name = "wled-house"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# Uncomment and set your domain (must be on Cloudflare DNS):
+# routes = [{ pattern = "lights.example.com", custom_domain = true }]
+
+[assets]
+directory = "./public"
+run_worker_first = ["/ws", "/bridge"]
+
+[[durable_objects.bindings]]
+name = "HUB"
+class_name = "Hub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Hub"]

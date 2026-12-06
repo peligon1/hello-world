@@ -1,0 +1,18 @@
+name: WLED House Bridge
+version: "1.0.0"
+slug: wled_house_bridge
+description: Streams WLED live view to a Cloudflare Worker while someone is watching
+arch: [aarch64, amd64]
+init: false
+startup: application
+boot: auto
+options:
+  wled_host: "192.168.1.50"
+  worker_url: "wss://lights.example.com/bridge"
+  token: ""
+  fps: 20
+schema:
+  wled_host: str
+  worker_url: str
+  token: password
+  fps: int(5,30)
