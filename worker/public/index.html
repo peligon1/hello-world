@@ -26,7 +26,7 @@
     start <input id="inStart" type="number" min="0">
     len <input id="inLen" type="number" min="1">
     <button id="add">+ run</button><button id="undo">undo point</button>
-    <button id="clr">clear run</button><button id="dl">download map.json</button>
+    <button id="rev">reverse run</button><button id="clr">clear run</button><button id="dl">download map.json</button>
     <span style="opacity:.6">click the photo along the LEDs, in LED order</span>
   </span>
 </div>
@@ -79,7 +79,7 @@ function draw() {
   const R = cv.width / 90, live = samples && S.on, test = EDIT && !samples;
   for (const run of map.runs) (run.xy || []).forEach((p, k) => {
     const g = run.start + k;
-    const c = test ? hue((g * 3 + performance.now() / 8) % 360) : live ? sample(g).map(v => v * gain()) : null;
+    const c = test ? hue(((g * 3 - performance.now() / 8) % 360 + 360) % 360) : live ? sample(g).map(v => v * gain()) : null;
     if (!c) return;
     const gr = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], R);
     gr.addColorStop(0, rgba(c, .9)); gr.addColorStop(.3, rgba(c, .35)); gr.addColorStop(1, rgba(c, 0));
@@ -121,6 +121,7 @@ function setupEditor() {
   $("inLen").onchange = () => { map.runs[cur].len = +$("inLen").value; relayout(); };
   $("add").onclick = () => { map.runs.push({ name: "Run " + (map.runs.length + 1), start: 0, len: 30, pts: [] }); cur = map.runs.length - 1; refresh(); };
   $("undo").onclick = () => { map.runs[cur].pts.pop(); relayout(); };
+  $("rev").onclick = () => { map.runs[cur].pts.reverse(); relayout(); };
   $("clr").onclick = () => { map.runs[cur].pts = []; relayout(); };
   $("dl").onclick = () => {
     const a = document.createElement("a");
